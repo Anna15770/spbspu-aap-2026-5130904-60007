@@ -6,7 +6,7 @@
 namespace ivanova
 {
 
-int seq_sym(const char *str, size_t len)
+int seqSym(const char *str, size_t len)
 {
   if (str == nullptr || len < 2){
     return 0;
@@ -36,7 +36,7 @@ int main()
     return 1;
   }
 
-  int result = ivanova::seq_sym(buffer, std::strlen(buffer));
+  const int result = ivanova::seqSym(buffer, std::strlen(buffer));
   std::cout << result << std::endl;
 
   return 0;
