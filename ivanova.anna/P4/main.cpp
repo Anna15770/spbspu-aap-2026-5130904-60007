@@ -3,11 +3,9 @@
 #include <cstring>
 #include <iostream>
 
-namespace ivanova
-{
+namespace ivanova {
 
-int seqSym(const char *str, size_t len)
-{
+int seqSym(const char* str, size_t len) {
   if (str == nullptr || len < 2) {
     return 0;
   }
@@ -23,10 +21,9 @@ int seqSym(const char *str, size_t len)
 
 }
 
-int main()
-{
+int main() {
   const size_t MAX_LEN = 10000;
-  char buffer[MAX_LEN];
+  char buffer[MAX_LEN] = {};
 
   if (!std::cin.getline(buffer, MAX_LEN)) {
     std::cerr << "Error" << std::endl;
