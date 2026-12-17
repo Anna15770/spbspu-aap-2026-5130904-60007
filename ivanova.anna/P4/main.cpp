@@ -8,12 +8,12 @@ namespace ivanova
 
 int seqSym(const char *str, size_t len)
 {
-  if (str == nullptr || len < 2){
+  if (str == nullptr || len < 2) {
     return 0;
   }
 
-  for (size_t i = 1; i < len; ++i){
-    if (str[i] == str[i - 1]){
+  for (size_t i = 1; i < len; ++i) {
+    if (str[i] == str[i - 1]) {
       return 1;
     }
   }
@@ -26,12 +26,12 @@ int main()
 {
   const size_t MAX_LEN = 10000;
   char buffer[MAX_LEN];
-  if (!std::cin.getline(buffer, MAX_LEN)){
+  if (!std::cin.getline(buffer, MAX_LEN)) {
     std::cerr << "Error" << std::endl;
     return 1;
   }
 
-  if (std::cin.fail()){
+  if (std::cin.fail()) {
     std::cerr << "Error: empty string too long" << std::endl;
     return 1;
   }
