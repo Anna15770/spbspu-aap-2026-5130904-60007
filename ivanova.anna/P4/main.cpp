@@ -18,7 +18,7 @@ int seq_sym(const char *str, size_t len) {
   return 0;
 }
 
-} // namespace ivanova
+}
 
 int main() {
   const size_t MAX_LEN = 10000;
