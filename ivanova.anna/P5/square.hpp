@@ -6,14 +6,13 @@
 
 namespace ivanova {
 
-  class Square: public Shape
-  {
-    public:Square(const point_t &center, double side):center_(center),side_(side)
-     {
-      if (side <= 0) {
-        throw std::invalid_argument("bad square side");
+  class Square: public Shape {
+    public : Square(const point_t &center, double side) : center_(center), side_(side)
+      {
+        if (side <= 0) {
+          throw std::invalid_argument("bad square side");
+        }
       }
-    }
 
     double getArea() const override
     {
