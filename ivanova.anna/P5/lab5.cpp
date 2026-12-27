@@ -36,14 +36,18 @@ void printAll(Shape** shapes, const char** names, int n) {
         const double bottom = fr.pos.y - fr.height * half;
         const double top = fr.pos.y + fr.height * half;
 
-        if (left < min_x)
+        if (left < min_x) {
             min_x = left;
-        if (right > max_x)
+        }
+        if (right > max_x) {
             max_x = right;
-        if (bottom < min_y)
+        }
+        if (bottom < min_y) {
             min_y = bottom;
-        if (top > max_y)
+        }
+        if (top > max_y) {
             max_y = top;
+        }
     }
 
     std::cout << "Total area = " << total << "\n";
@@ -54,28 +58,51 @@ void printAll(Shape** shapes, const char** names, int n) {
               << (min_y + max_y) * 0.5 << ")\n";
 }
 
-void scaleRelative(Shape *s, const point_t p, double k) {
+void scaleRelative(Shape* s, const point_t p, double k) {
   const point_t c = s->getFrameRect().pos;
 
   s->move(p);
   s->scale(k);
 
-  point_t new_C;
-  new_C.x = p.x + k * (c.x - p.x);
-  new_C.y = p.y + k * (c.y - p.y);
-  s->move(new_C);
+  point_t new_c;
+  new_c.x = p.x + k * (c.x - p.x);
+  new_c.y = p.y + k * (c.y - p.y);
+  s->move(new_c);
 }
 
 int main() {
   try {
-    Rectangle r1({0.0, 0.0}, 4.0, 2.0);
-    Rectangle r2({3.0, 1.0}, 2.0, 3.0);
+    const double half = 0.5;
+    const point_t r1_c = {0.0, 0.0};
+    const double r1_w = 4.0;
+    const double r1_h = 2.0;
 
-    Square sq1({1.0, 1.0}, 2.0);
-    Square sq2({-2.0, 3.0}, 1.5);
+    const point_t r2_c = {3.0, 1.0};
+    const double r2_w = 2.0;
+    const double r2_h = 3.0;
 
-    Ring ring1({0.0, 0.0}, 3.0, 1.0);
-    Ring ring2({5.0, -1.0}, 2.0, 0.5);
+    const point_t sq1_c = {1.0, 1.0};
+    const double sq1_s = 2.0;
+
+    const point_t sq2_c = {-2.0, 3.0};
+    const double sq2_s = 1.5;
+
+    const point_t ring1_c = {0.0, 0.0};
+    const double ring1_outer = 3.0;
+    const double ring1_inner = 1.0;
+
+    const point_t ring2_c = {5.0, -1.0};
+    const double ring2_outer = 2.0;
+    const double ring2_inner = 0.5;
+
+    Rectangle r1(r1_c, r1_w, r1_h);
+    Rectangle r2(r2_c, r2_w, r2_h);
+
+    Square sq1(sq1_c, sq1_s);
+    Square sq2(sq2_c, sq2_s);
+
+    Ring ring1(ring1_c, ring1_outer, ring1_inner);
+    Ring ring2(ring2_c, ring2_outer, ring2_inner);
 
     Shape *shapes[6];
     shapes[0] = &r1;
@@ -85,21 +112,27 @@ int main() {
     shapes[4] = &ring1;
     shapes[5] = &ring2;
 
-    const char *names[6] = {"Rectangle1", "Rectangle2", "Square1",
+    const char* names[6] = {"Rectangle1", "Rectangle2", "Square1",
                             "Square2",    "Ring1",      "Ring2"};
+
+    const int shapes_count = 6;
+    const int error_code = 1;
+    const int ok_code = 0;
 
     std::cout << "Before scaling:\n";
     printAll(shapes, names, 6);
 
-    double px, py, k;
+    double px = 0.0;
+    double py = 0.0;
+    double k = 0.0;
     std::cout << "\nEnter point x y and factor k: ";
     if (!(std::cin >> px >> py >> k)) {
       std::cerr << "Error: bad input\n";
-      return 1;
+      return error_code;
     }
     if (k <= 0) {
       std::cerr << "Error: k must be positive\n";
-      return 1;
+      return error_code;
     }
 
     point_t p;
@@ -111,8 +144,8 @@ int main() {
     }
 
     std::cout << "\nAfter scaling:\n";
-    printAll(shapes, names, 6);
-  } catch (const std::exception &e) {
+    printAll(shapes, names, shapes_count);
+  } catch (const std::exception& e) {
     std::cerr << "Error: " << e.what() << "\n";
     return 1;
   }
