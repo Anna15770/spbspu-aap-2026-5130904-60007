@@ -72,7 +72,6 @@ void scaleRelative(Shape* s, const point_t p, double k) {
 
 int main() {
   try {
-    const double half = 0.5;
     const point_t r1_c = {0.0, 0.0};
     const double r1_w = 4.0;
     const double r1_h = 2.0;
@@ -116,8 +115,6 @@ int main() {
                             "Square2",    "Ring1",      "Ring2"};
 
     const int shapes_count = 6;
-    const int error_code = 1;
-    const int ok_code = 0;
 
     std::cout << "Before scaling:\n";
     printAll(shapes, names, 6);
@@ -128,11 +125,11 @@ int main() {
     std::cout << "\nEnter point x y and factor k: ";
     if (!(std::cin >> px >> py >> k)) {
       std::cerr << "Error: bad input\n";
-      return error_code;
+      return 0;
     }
     if (k <= 0) {
       std::cerr << "Error: k must be positive\n";
-      return error_code;
+      return 0;
     }
 
     point_t p;
