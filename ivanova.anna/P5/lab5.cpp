@@ -10,16 +10,19 @@
 
 using namespace ivanova;
 
-void printShape(Shape *s, const char* name) {
+void printShape(Shape* s, const char* name)
+{
   const rectangle_t fr = s->getFrameRect();
   std::cout << name << ": area = " << s->getArea() << ", frame = " << fr.width
             << " x " << fr.height << ", center = (" << fr.pos.x << ", "
             << fr.pos.y << ")\n";
 }
 
-void printAll(Shape** shapes, const char** names, int n) {
+void printAll(Shape** shapes, const char** names, int n)
+{
     double total = 0.0;
-    const double inf = std::numeric_limits<double>::max();
+    const double inf = std::numeric_limits < double > ::max();
+    const double half = 0.5;
     double min_x = inf;
     double min_y = inf;
     double max_x = -inf;
@@ -30,7 +33,6 @@ void printAll(Shape** shapes, const char** names, int n) {
         total += shapes[i]->getArea();
 
         const rectangle_t fr = shapes[i]->getFrameRect();
-        const double half = 0.5;
         const double left = fr.pos.x - fr.width * half;
         const double right = fr.pos.x + fr.width * half;
         const double bottom = fr.pos.y - fr.height * half;
@@ -58,7 +60,8 @@ void printAll(Shape** shapes, const char** names, int n) {
               << (min_y + max_y) * half << ")\n";
 }
 
-void scaleRelative(Shape* s, const point_t p, double k) {
+void scaleRelative(Shape* s, const point_t p, double k)
+{
   const point_t c = s->getFrameRect().pos;
 
   s->move(p);
@@ -70,11 +73,10 @@ void scaleRelative(Shape* s, const point_t p, double k) {
   s->move(new_c);
 }
 
-int main() {
+int main()
+{
   try {
     const int count = 6;
-    const int last_index = 5;
-    const double half = 0.5;
 
     const point_t r1_c = {0.0, 0.0};
     const double r1_w = 4.0;
@@ -113,7 +115,7 @@ int main() {
     shapes[2] = &sq1;
     shapes[3] = &sq2;
     shapes[4] = &ring1;
-    shapes[last_index] = &ring2;
+    shapes[5] = &ring2;
 
     const char* names[count] = {"Rectangle1", "Rectangle2", "Square1",
                             "Square2",    "Ring1",      "Ring2"};
