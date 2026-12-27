@@ -13,7 +13,8 @@ using namespace ivanova;
 void printShape(Shape* s, const char* name)
 {
   const rectangle_t fr = s->getFrameRect();
-  std::cout << name << ": area = " << s->getArea() << ", frame = " << fr.width << " x " << fr.height << ", center = (" << fr.pos.x << ", " << fr.pos.y << ")\n";
+  std::cout << name << ": area = " << s->getArea() << ", frame = " << fr.width << " x "
+            << fr.height << ", center = (" << fr.pos.x << ", " << fr.pos.y << ")\n";
 }
 
 void printAll(Shape** shapes, const char** names, int n) {
@@ -55,7 +56,8 @@ void printAll(Shape** shapes, const char** names, int n) {
   }
 
   std::cout << "Total area = " << total << "\n";
-  std::cout << "Total frame = " << (max_x - min_x) << " x " << (max_y - min_y) << ", center = (" << (min_x + max_x) * half << ", " << (min_y + max_y) * half << ")\n";
+  std::cout << "Total frame = " << (max_x - min_x) << " x " << (max_y - min_y)
+            << ", center = (" << (min_x + max_x) * half << ", " << (min_y + max_y) * half << ")\n";
 }
 
 void scaleRelative(Shape* s, const point_t p, double k)
@@ -115,7 +117,8 @@ int main()
     shapes[4] = &ring1;
     shapes[5] = &ring2;
 
-    const char* names[count] = {"Rectangle1", "Rectangle2", "Square1", "Square2", "Ring1", "Ring2"};
+    const char* names[count] = {"Rectangle1", "Rectangle2",
+    "Square1", "Square2", "Ring1", "Ring2"};
 
     std::cout << "Before scaling:\n";
     printAll(shapes, names, count);
