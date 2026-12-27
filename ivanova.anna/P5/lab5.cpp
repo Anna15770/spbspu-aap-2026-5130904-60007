@@ -14,10 +14,11 @@ void printShape(Shape* s, const char* name)
 {
   const rectangle_t fr = s->getFrameRect();
   std::cout << name << ": area = " << s->getArea() << ", frame = " << fr.width << " x "
-            << fr.height << ", center = (" << fr.pos.x << ", " << fr.pos.y << ")\n";
+            << fr.height << ", center = ("<< fr.pos.x << ", " << fr.pos.y << ")\n";
 }
 
-void printAll(Shape** shapes, const char** names, int n) {
+void printAll(Shape** shapes, const char** names, int n)
+{
   double total = 0.0;
   const double inf = std::numeric_limits< double >::max();
   const double half = 0.5;
@@ -26,38 +27,33 @@ void printAll(Shape** shapes, const char** names, int n) {
   double max_x = -inf;
   double max_y = -inf;
 
-  for (int i = 0; i < n; i++)
-  {
-      printShape(shapes[i], names[i]);
-      total += shapes[i]->getArea();
+  for (int i = 0; i < n; i++) {
+    printShape(shapes[i], names[i]);
+    total += shapes[i]->getArea();
 
-      const rectangle_t fr = shapes[i]->getFrameRect();
-      const double left = fr.pos.x - fr.width * half;
-      const double right = fr.pos.x + fr.width * half;
-      const double bottom = fr.pos.y - fr.height * half;
-      const double top = fr.pos.y + fr.height * half;
+    const rectangle_t fr = shapes[i]->getFrameRect();
+    const double left = fr.pos.x - fr.width * half;
+    const double right = fr.pos.x + fr.width * half;
+    const double bottom = fr.pos.y - fr.height * half;
+    const double top = fr.pos.y + fr.height * half;
 
-      if (left < min_x)
-      {
-          min_x = left;
-      }
-      if (right > max_x)
-      {
-          max_x = right;
-      }
-      if (bottom < min_y)
-      {
-          min_y = bottom;
-      }
-      if (top > max_y)
-      {
-          max_y = top;
-      }
+    if (left < min_x) {
+      min_x = left;
+    }
+    if (right > max_x) {
+      max_x = right;
+    }
+    if (bottom < min_y) {
+      min_y = bottom;
+    }
+    if (top > max_y) {
+      max_y = top;
+    }
   }
 
   std::cout << "Total area = " << total << "\n";
   std::cout << "Total frame = " << (max_x - min_x) << " x " << (max_y - min_y)
-            << ", center = (" << (min_x + max_x) * half << ", " << (min_y + max_y) * half << ")\n";
+            << ", center = ("<< (min_x + max_x) * half << ", " << (min_y + max_y) * half << ")\n";
 }
 
 void scaleRelative(Shape* s, const point_t p, double k)
@@ -77,6 +73,7 @@ int main()
 {
   try {
     const int count = 6;
+    const int last_index = 5;
 
     const point_t r1_c = {0.0, 0.0};
     const double r1_w = 4.0;
@@ -115,7 +112,7 @@ int main()
     shapes[2] = &sq1;
     shapes[3] = &sq2;
     shapes[4] = &ring1;
-    shapes[5] = &ring2;
+    shapes[last_index] = &ring2;
 
     const char* names[count] = {"Rectangle1", "Rectangle2",
     "Square1", "Square2", "Ring1", "Ring2"};

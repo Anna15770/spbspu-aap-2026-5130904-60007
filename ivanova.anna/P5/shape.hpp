@@ -7,7 +7,9 @@ namespace ivanova {
 
   class Shape {
   public:
-    virtual ~Shape(){}
+    virtual ~Shape()
+    {
+    }
 
     virtual double getArea() const = 0;
     virtual rectangle_t getFrameRect() const = 0;
