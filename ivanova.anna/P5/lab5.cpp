@@ -125,11 +125,11 @@ int main() {
     std::cout << "\nEnter point x y and factor k: ";
     if (!(std::cin >> px >> py >> k)) {
       std::cerr << "Error: bad input\n";
-      return 0;
+      return 1;
     }
     if (k <= 0) {
       std::cerr << "Error: k must be positive\n";
-      return 0;
+      return 1;
     }
 
     point_t p;
