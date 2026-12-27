@@ -18,6 +18,6 @@ namespace ivanova {
     virtual void scale(double k) = 0;
   };
 
-} // namespace ivanova
+}
 
 #endif

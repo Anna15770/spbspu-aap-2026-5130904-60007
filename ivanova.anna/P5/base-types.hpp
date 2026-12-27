@@ -14,6 +14,6 @@ namespace ivanova {
     point_t pos;
   };
 
-} // namespace ivanova
+}
 
 #endif

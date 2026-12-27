@@ -43,6 +43,6 @@ namespace ivanova {
     double side_;
   };
 
-} // namespace ivanova
+}
 
 #endif

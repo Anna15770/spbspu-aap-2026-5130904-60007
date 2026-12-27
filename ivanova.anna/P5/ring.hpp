@@ -52,6 +52,6 @@ namespace ivanova {
     double inner_;
   };
 
-} // namespace ivanova
+}
 
 #endif

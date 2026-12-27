@@ -46,6 +46,6 @@ namespace ivanova {
     double height_;
   };
 
-} // namespace ivanova
+}
 
 #endif
