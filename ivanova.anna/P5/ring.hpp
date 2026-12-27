@@ -24,9 +24,10 @@ namespace ivanova {
     }
 
     rectangle_t getFrameRect() const override {
+      const double diameter_factor = 2.0;
       rectangle_t r;
-      r.width = 2.0 * outer_;
-      r.height = 2.0 * outer_;
+      r.width = diameter_factor * outer_;
+      r.height = diameter_factor * outer_;
       r.pos = center_;
       return r;
     }

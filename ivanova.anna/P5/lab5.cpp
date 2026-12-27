@@ -54,8 +54,8 @@ void printAll(Shape** shapes, const char** names, int n) {
     std::cout << "Total frame = "
               << (max_x - min_x) << " x " << (max_y - min_y)
               << ", center = ("
-              << (min_x + max_x) * 0.5 << ", "
-              << (min_y + max_y) * 0.5 << ")\n";
+              << (min_x + max_x) * half << ", "
+              << (min_y + max_y) * half << ")\n";
 }
 
 void scaleRelative(Shape* s, const point_t p, double k) {
@@ -72,6 +72,10 @@ void scaleRelative(Shape* s, const point_t p, double k) {
 
 int main() {
   try {
+    const int count = 6;
+    const int last_index = 5;
+    const double half = 0.5;
+
     const point_t r1_c = {0.0, 0.0};
     const double r1_w = 4.0;
     const double r1_h = 2.0;
@@ -103,21 +107,19 @@ int main() {
     Ring ring1(ring1_c, ring1_outer, ring1_inner);
     Ring ring2(ring2_c, ring2_outer, ring2_inner);
 
-    Shape *shapes[6];
+    Shape *shapes[count];
     shapes[0] = &r1;
     shapes[1] = &r2;
     shapes[2] = &sq1;
     shapes[3] = &sq2;
     shapes[4] = &ring1;
-    shapes[5] = &ring2;
+    shapes[last_index] = &ring2;
 
-    const char* names[6] = {"Rectangle1", "Rectangle2", "Square1",
+    const char* names[count] = {"Rectangle1", "Rectangle2", "Square1",
                             "Square2",    "Ring1",      "Ring2"};
 
-    const int shapes_count = 6;
-
     std::cout << "Before scaling:\n";
-    printAll(shapes, names, 6);
+    printAll(shapes, names, count);
 
     double px = 0.0;
     double py = 0.0;
@@ -136,12 +138,12 @@ int main() {
     p.x = px;
     p.y = py;
 
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < count; i++) {
       scaleRelative(shapes[i], p, k);
     }
 
     std::cout << "\nAfter scaling:\n";
-    printAll(shapes, names, shapes_count);
+    printAll(shapes, names, count);
   } catch (const std::exception& e) {
     std::cerr << "Error: " << e.what() << "\n";
     return 1;
