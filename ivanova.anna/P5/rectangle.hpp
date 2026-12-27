@@ -6,18 +6,22 @@
 
 namespace ivanova {
 
-  class Rectangle : public Shape {
+  class Rectangle: public Shape {
   public:
-    Rectangle(const point_t &center, double width, double height)
-        : center_(center), width_(width), height_(height) {
+    Rectangle(const point_t &center, double width, double height): center_(center), width_(width), height_(height)
+    {
       if (width <= 0 || height <= 0) {
         throw std::invalid_argument("bad rectangle size");
       }
     }
 
-    double getArea() const override { return width_ * height_; }
+    double getArea() const override
+    {
+      return width_ * height_;
+    }
 
-    rectangle_t getFrameRect() const override {
+    rectangle_t getFrameRect() const override
+    {
       rectangle_t r;
       r.width = width_;
       r.height = height_;
@@ -25,14 +29,19 @@ namespace ivanova {
       return r;
     }
 
-    void move(double dx, double dy) override {
+    void move(double dx, double dy) override
+    {
       center_.x += dx;
       center_.y += dy;
     }
 
-    void move(const point_t &pos) override { center_ = pos; }
+    void move(const point_t &pos) override
+    {
+      center_ = pos;
+    }
 
-    void scale(double k) override {
+    void scale(double k) override
+    {
       if (k <= 0) {
         throw std::invalid_argument("bad scale factor");
       }
