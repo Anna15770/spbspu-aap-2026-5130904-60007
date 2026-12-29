@@ -13,9 +13,10 @@ using namespace ivanova;
 void printShape(Shape* s, const char* name)
 {
   const rectangle_t fr = s->getFrameRect();
-  std::cout << name << ": area = " << s->getArea() << ", frame = "
-            << fr.width << " x " << fr.height << ", center = ("
-            << fr.pos.x << ", " << fr.pos.y << " )\n";
+  std::cout << name << ": area = " << s->getArea()
+            << ", frame = " << fr.width << " x " << fr.height
+            << ", center = (" << fr.pos.x << ", " 
+            << fr.pos.y << " )\n";
 }
 
 void printAll(Shape** shapes, const char** names, int n)
@@ -117,9 +118,9 @@ int main()
     shapes[4] = &ring1;
     shapes[last_index] = &ring2;
 
-    const char* names[count] = {"Rectangle1", "Rectangle2",
-                                "Square1", "Square2",
-                                "Ring1", "Ring2"};
+    const char* names[count] = {
+      "Rectangle1", "Rectangle2", "Square1", "Square2", "Ring1", "Ring2"
+    };
 
     std::cout << "Before scaling:\n";
     printAll(shapes, names, count);
