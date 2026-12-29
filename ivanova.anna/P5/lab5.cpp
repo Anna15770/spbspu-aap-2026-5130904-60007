@@ -15,7 +15,7 @@ void printShape(Shape* s, const char* name)
   const rectangle_t fr = s->getFrameRect();
   std::cout << name << ": area = " << s->getArea()
             << ", frame = " << fr.width << " x " << fr.height
-            << ", center = (" << fr.pos.x << ", " 
+            << ", center = (" << fr.pos.x << ", "
             << fr.pos.y << " )\n";
 }
 
