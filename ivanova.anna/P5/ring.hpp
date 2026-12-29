@@ -8,8 +8,11 @@ namespace ivanova {
   class Ring: public Shape {
   public:
     Ring(const point_t &center, double outer, double inner)
-      : center_(center), outer_(outer), inner_(inner)
     {
+      center_ = center;
+      outer_ = outer;
+      inner_ = inner;
+
       if (outer <= 0 || inner <= 0) {
         throw std::invalid_argument("bad ring radius");
       }
