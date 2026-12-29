@@ -8,8 +8,7 @@ namespace ivanova {
 
   class Rectangle: public Shape {
   public:
-    Rectangle(const point_t &center, double width, double height):
-      (center_(center), width_(width), height_(height))
+    Rectangle(const point_t &center = center_, double width = width_ , double height = height_)
     {
       if (width <= 0 || height <= 0) {
         throw std::invalid_argument("bad rectangle size");
