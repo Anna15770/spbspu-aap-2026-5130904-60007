@@ -118,10 +118,7 @@ int main()
     shapes[4] = &ring1;
     shapes[last_index] = &ring2;
 
-    const char* names[count] =
-    {
-      "Rectangle1", "Rectangle2", "Square1", "Square2", "Ring1", "Ring2"
-    };
+    const char* names[count] = {"R1","R2", "Sq1", "Sq2", "Ring1", "Ring2"};
 
     std::cout << "Before scaling:\n";
     printAll(shapes, names, count);
